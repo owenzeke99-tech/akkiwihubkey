@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akkiwi Hub | Key System</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ min-height:100vh;display:flex;justify-content:center;
+ align-items:center;background:#030303;color:white;
+ font-family:Arial,sans-serif;overflow:hidden;padding:20px;
+}
+.bg{
+ position:fixed;inset:0;overflow:hidden;pointer-events:none;
+ background:radial-gradient(ellipse at 20% 20%,#ffffff0c,transparent 40%),
+ radial-gradient(ellipse at 80% 80%,#ffffff0b,transparent 40%);
+}
+.orb{
+ position:absolute;width:300px;height:300px;border-radius:50%;
+ border:1px solid #ffffff0c;
+ box-shadow:inset 0 0 70px #ffffff09,0 0 70px #ffffff09;
+ animation:orb 12s ease-in-out infinite alternate;
+}
+.one{top:-150px;left:-100px}
+.two{bottom:-160px;right:-100px;animation-delay:-5s}
+@keyframes orb{to{transform:translate(100px,80px) scale(1.4);opacity:.4}}
+.grid{
+ position:absolute;inset:-100%;
+ background-image:linear-gradient(#fff08 1px,transparent 1px),
+ linear-gradient(90deg,#fff08 1px,transparent 1px);
+ background-size:65px 65px;
+ transform:perspective(400px) rotateX(55deg);
+ animation:gridMove 18s linear infinite;opacity:.12;
+}
+@keyframes gridMove{to{background-position:0 130px}}
+.particle{
+ position:absolute;width:3px;height:3px;background:white;
+ border-radius:50%;box-shadow:0 0 10px white;
+ animation:floatUp linear infinite;opacity:0;
+}
+@keyframes floatUp{
+ 0%{transform:translateY(100vh) scale(.2);opacity:0}
+ 15%{opacity:.8}85%{opacity:.5}
+ 100%{transform:translateY(-100px) scale(1.5);opacity:0}
+}
+.card{
+ width:100%;max-width:420px;position:relative;z-index:2;
+ padding:30px 25px;border-radius:24px;
+ background:linear-gradient(145deg,#191919,#090909 60%,#111);
+ border:1px solid #ffffff25;
+ box-shadow:0 25px 90px #000,0 0 45px #ffffff0b;
+ animation:cardIn 1s cubic-bezier(.2,.8,.2,1);
+ transition:transform .3s;
+}
+@keyframes cardIn{
+ from{opacity:0;transform:translateY(45px) scale(.9);filter:blur(10px)}
+ to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+.card:before{
+ content:"";position:absolute;inset:-1px;border-radius:25px;
+ padding:1px;background:conic-gradient(from var(--angle,0deg),
+ #fff,#333,#888,#111,#fff);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,
+ linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;
+ pointer-events:none;animation:borderSpin 5s linear infinite;
+}
+@property --angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes borderSpin{to{--angle:360deg}}
+.header{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+ width:51px;height:51px;border-radius:15px;
+ display:grid;place-items:center;font-size:27px;
+ font-weight:1000;color:#000;
+ background:linear-gradient(135deg,#fff,#888);
+ box-shadow:0 0 25px #fff3;
+ position:relative;overflow:hidden;
+ animation:logoPulse 3s ease-in-out infinite;
+}
+.logo:after{
+ content:"";position:absolute;width:40px;height:100px;
+ background:#ffffff99;transform:rotate(35deg) translateX(-90px);
+ animation:shine 3s infinite;
+}
+@keyframes shine{50%,100%{transform:rotate(35deg) translateX(100px)}}
+@keyframes logoPulse{
+ 50%{box-shadow:0 0 35px #fff6;transform:scale(1.04)}
+}
+.brand h2{font-size:16px;letter-spacing:1.5px}
+.brand small{font-size:9px;letter-spacing:3px;color:#888}
+.online{
+ padding:8px 11px;border:1px solid #555;border-radius:20px;
+ background:#ffffff08;font-size:9px;letter-spacing:1px;color:#ddd;
+}
+.dot{
+ display:inline-block;width:6px;height:6px;border-radius:50%;
+ background:white;margin-right:5px;
+ box-shadow:0 0 10px white;animation:blink 1s infinite;
+}
+@keyframes blink{50%{opacity:.2;transform:scale(.6)}}
+.divider{
+ height:1px;margin:25px 0;
+ background:linear-gradient(90deg,transparent,#777,transparent);
+ position:relative;overflow:hidden;
+}
+.divider:after{
+ content:"";position:absolute;width:35%;height:100%;
+ background:white;box-shadow:0 0 12px white;
+ animation:lineMove 3s linear infinite;
+}
+@keyframes lineMove{from{left:-35%}to{left:100%}}
+h1{font-size:27px;letter-spacing:-1px}
+.desc{font-size:12px;color:#858585;line-height:1.8;margin-top:10px}
+.keybox{
+ position:relative;margin-top:25px;padding:19px;
+ border-radius:15px;background:#070707;
+ border:1px solid #444;overflow:hidden;
+}
+.keybox:before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(110deg,transparent,#ffffff0a,transparent);
+ transform:translateX(-100%);animation:keyShine 4s infinite;
+}
+@keyframes keyShine{60%,100%{transform:translateX(100%)}}
+.keylabel{font-size:9px;letter-spacing:2px;color:#777}
+.keyvalue{
+ margin-top:14px;font-size:15px;font-weight:800;
+ line-height:1.7;letter-spacing:.5px;word-break:break-all;
+ color:#fff;text-shadow:0 0 15px #ffffff33;
+ animation:textGlow 3s ease-in-out infinite alternate;
+}
+@keyframes textGlow{to{text-shadow:0 0 18px #fff9}}
+.copy{
+ width:100%;padding:16px;margin-top:17px;
+ border:1px solid #fff;border-radius:11px;
+ background:linear-gradient(100deg,#fff,#aaa,#fff);
+ background-size:200% 100%;color:#050505;
+ font-size:12px;font-weight:900;letter-spacing:2px;
+ cursor:pointer;transition:.3s;animation:buttonBg 5s linear infinite;
+ position:relative;overflow:hidden;
+}
+@keyframes buttonBg{to{background-position:200% 0}}
+.copy:hover{transform:translateY(-4px) scale(1.015);box-shadow:0 10px 30px #fff3}
+.copy:active{transform:scale(.96)}
+.info{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:14px;margin-top:20px;border-radius:10px;
+ background:#ffffff07;border:1px solid #ffffff15;
+ font-size:10px;color:#888;transition:.3s;
+}
+.info:hover{border-color:#fff8;background:#ffffff0d}
+.info b{color:#fff}
+.footer{text-align:center;margin-top:23px;color:#555;font-size:9px;letter-spacing:2px}
+.timer{
+ position:fixed;right:13px;bottom:12px;z-index:4;
+ background:#101010;border:1px solid #444;
+ border-radius:9px;padding:10px 13px;
+ font-size:10px;letter-spacing:1.5px;color:#ddd;
+ box-shadow:0 0 20px #ffffff0b;
+ animation:timerGlow 3s infinite alternate;
+}
+@keyframes timerGlow{to{box-shadow:0 0 20px #fff2;border-color:#aaa}}
+#loading{
+ position:fixed;inset:0;background:#030303;z-index:20;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;transition:opacity .7s;
+}
+.loadlogo{
+ width:80px;height:80px;border:1px solid #777;
+ border-radius:23px;display:grid;place-items:center;
+ font-size:43px;font-weight:1000;color:white;
+ box-shadow:0 0 45px #ffffff18;
+ animation:loadPulse 1.2s infinite alternate;
+}
+@keyframes loadPulse{
+ to{transform:scale(1.12) rotate(5deg);box-shadow:0 0 60px #fff5}
+}
+.loadtext{font-size:11px;letter-spacing:5px;margin-top:25px;color:#aaa}
+.loadbar{width:160px;height:2px;background:#222;margin-top:25px;overflow:hidden}
+.loadbar span{
+ display:block;width:40%;height:100%;background:white;
+ box-shadow:0 0 15px white;animation:loading 1s infinite ease-in-out;
+}
+@keyframes loading{from{transform:translateX(-100%)}to{transform:translateX(400%)}}
+.loadpercent{font-size:10px;color:#777;margin-top:12px}
+@media(max-width:400px){
+ .card{padding:24px 19px}
+ h1{font-size:24px}
+ .keyvalue{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<div class="bg">
+ <div class="grid"></div>
+ <div class="orb one"></div>
+ <div class="orb two"></div>
+</div>
+<div id="particles"></div>
+
+<div id="loading">
+ <div class="loadlogo">A</div>
+ <div class="loadtext">AKKIWI HUB</div>
+ <div class="loadbar"><span></span></div>
+ <div class="loadpercent" id="percent">0%</div>
+</div>
+
+<main class="card">
+ <div class="header">
+  <div class="brand">
+   <div class="logo">A</div>
+   <div>
+    <h2>AKKIWI HUB</h2>
+    <small>KEY SYSTEM</small>
+   </div>
+  </div>
+  <div class="online"><span class="dot"></span>ONLINE</div>
+ </div>
+
+ <div class="divider"></div>
+
+ <h1>Welcome to Akkiwi</h1>
+ <p class="desc">
+  Your access key is ready.<br>
+  Copy your key below to continue.
+ </p>
+
+ <div class="keybox">
+  <div class="keylabel">YOUR ACCESS KEY · 40 CHARACTERS</div>
+  <div class="keyvalue" id="key"></div>
+ </div>
+
+ <button class="copy" id="copy" onclick="copyKey()">
+  ▣ &nbsp; COPY KEY
+ </button>
+
+ <div class="info">
+  <span>System Status</span>
+  <b><span class="dot"></span>Operational</b>
+ </div>
+
+ <div class="footer">AKKIWI HUB © 2026 · PREMIUM SYSTEM</div>
+</main>
+
+<div class="timer" id="timer">24:00:00</div>
+
+<script>
+// KEY SETTINGS
+const PREFIX = "AkkiwiHubKey";
+const SUFFIX = "jaoe";
+const MIDDLE_LENGTH = 24;
+const DURATION = 24 * 60 * 60 * 1000;
+const STORAGE_KEY = "akkiwi_key_data_v2";
+
+const alphabet =
+ "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+// Secure random middle characters
+function randomMiddle(){
+ const values = new Uint32Array(MIDDLE_LENGTH);
+ crypto.getRandomValues(values);
+ return Array.from(values, v => alphabet[v % alphabet.length]).join("");
+}
+
+// Create 40-character key
+function createKey(){
+ return PREFIX + randomMiddle() + SUFFIX;
+}
+
+// Load or create key
+function getKeyData(){
+ try{
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+  if(saved &&
+     typeof saved.key === "string" &&
+     saved.key.length === 40 &&
+     saved.key.startsWith(PREFIX) &&
+     saved.key.endsWith(SUFFIX) &&
+     Number.isFinite(saved.expiresAt) &&
+     saved.expiresAt > Date.now()){
+    return saved;
+  }
+ }catch(e){}
+
+ const data = {
+  key:createKey(),
+  expiresAt:Date.now()+DURATION
+ };
+
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+ return data;
+}
+
+let keyData = getKeyData();
+
+function displayKey(){
+ document.getElementById("key").textContent=keyData.key;
+}
+
+// Automatically change expired key
+function checkKeyExpiry(){
+ if(Date.now() >= keyData.expiresAt){
+  keyData = {
+   key:createKey(),
+   expiresAt:Date.now()+DURATION
+  };
+
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(keyData));
+  displayKey();
+
+  const btn=document.getElementById("copy");
+  btn.textContent="✦ NEW KEY GENERATED";
+  setTimeout(()=>btn.textContent="▣  COPY KEY",2500);
+ }
+}
+
+displayKey();
+
+// Copy current key
+function copyKey(){
+ checkKeyExpiry();
+
+ const btn=document.getElementById("copy");
+ const key=keyData.key;
+
+ function success(){
+  btn.textContent="✓ COPIED SUCCESSFULLY";
+  setTimeout(()=>btn.textContent="▣  COPY KEY",2000);
+ }
+
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(key).then(success).catch(fallback);
+ }else fallback();
+
+ function fallback(){
+  const area=document.createElement("textarea");
+  area.value=key;
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand("copy");
+  area.remove();
+  success();
+ }
+}
+
+// 24-hour countdown
+function updateTimer(){
+ checkKeyExpiry();
+
+ const remaining=Math.max(0,keyData.expiresAt-Date.now());
+ const h=Math.floor(remaining/3600000);
+ const m=Math.floor(remaining%3600000/60000);
+ const s=Math.floor(remaining%60000/1000);
+
+ document.getElementById("timer").textContent=
+  [h,m,s].map(v=>String(v).padStart(2,"0")).join(":");
+}
+
+updateTimer();
+setInterval(updateTimer,1000);
+
+// Floating particles
+const particleBox=document.getElementById("particles");
+for(let i=0;i<45;i++){
+ const p=document.createElement("i");
+ p.className="particle";
+ p.style.left=Math.random()*100+"%";
+ p.style.animationDuration=(7+Math.random()*13)+"s";
+ p.style.animationDelay=(-Math.random()*15)+"s";
+ p.style.width=p.style.height=(1+Math.random()*3)+"px";
+ particleBox.appendChild(p);
+}
+
+// Loading animation
+let progress=0;
+const percent=document.getElementById("percent");
+const loadInterval=setInterval(()=>{
+ progress+=Math.floor(Math.random()*9)+4;
+ if(progress>=100){
+  progress=100;
+  clearInterval(loadInterval);
+  setTimeout(()=>{
+   const loader=document.getElementById("loading");
+   loader.style.opacity="0";
+   setTimeout(()=>loader.remove(),700);
+  },350);
+ }
+ percent.textContent=progress+"%";
+},100);
+
+// Mouse movement
+document.addEventListener("mousemove",e=>{
+ const x=(e.clientX/innerWidth-.5)*5;
+ const y=(e.clientY/innerHeight-.5)*5;
+ document.querySelector(".card").style.transform=
+  `perspective(1000px) rotateY(${x}deg) rotateX(${-y}deg)`;
+});
+document.addEventListener("mouseleave",()=>{
+ document.querySelector(".card").style.transform="";
+});
+</script>
+</body>
+</html>
